@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>受付のご案内｜もりすくスタジオ</title>
+  <link rel="icon" type="image/png" href="/assets/Logo_square512.png" />
+  <link rel="apple-touch-icon" href="/assets/Logo_square512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/reception/player.css?v=1" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <img src="/assets/Logo_square512.png" alt="もりすくスタジオ" />
+      <div><div class="kicker">MORISUKU STUDIO</div><h1>受付のご案内</h1></div>
+    </header>
+
+    <div class="prep">
+      <b>音が出ます。</b>代表者様を中心に、ご同行の皆さまも一緒にご覧ください。
+      <div class="noskip">⏩ この動画は<b>早送りできません</b>。約8分、最後までご覧ください。</div>
+      <ul><li>当日利用者記入表</li><li>初回利用時のご案内・当日利用同意書</li><li>ペン</li></ul>
+    </div>
+
+    <section class="player" data-key="staff" data-chapters="/reception/video/staff.json">
+      <div class="stage">
+        <video src="/reception/video/staff.mp4" poster="/reception/video/poster.jpg" playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+
+        <div class="ov ov-start startov show">
+          <button class="big" type="button">▶ 案内をはじめる</button>
+          <p>約8分・早送りはできません</p>
+        </div>
+        <div class="ov ov-resume">
+          <h2>前回の続きがあります</h2>
+          <div class="btns"><button class="big resume" type="button">▶ 続きから</button><button class="big sub restart" type="button">最初から</button></div>
+        </div>
+        <div class="ov ov-gate">
+          <div class="pausemark"><i></i><i></i></div>
+          <h2>記入表にご記入ください</h2>
+          <p>全員分の記入と、代表者署名・記入日をお忘れなく</p>
+          <div class="btns"><button class="big" type="button">記入が終わったので次へ ▶</button></div>
+        </div>
+        <div class="ov ov-end">
+          <h2>ご案内は以上です</h2>
+          <div class="done-list">
+            <div>記入表：全員分・代表者署名・記入日</div>
+            <div>同意書：全項目チェック・利用日・代表者署名</div>
+          </div>
+          <div class="btns"><button class="big sub" type="button">もう一度見る</button></div>
+        </div>
+        <div class="toast" role="status"></div>
+        <div class="rotate">↻ スマホを横向きにすると大きく見られます</div>
+      </div>
+      <div class="bar">
+        <button class="play" type="button" aria-label="再生">▶</button>
+        <button class="back" type="button" aria-label="10秒戻る">↺10秒</button>
+        <button class="redo" type="button">もう一度</button>
+        <div class="prog" aria-hidden="true"><i></i></div>
+        <span class="time">0:00</span>
+        <button class="fs" type="button">⛶ 全画面</button>
+      </div>
+    </section>
+    <p class="note">「もう一度」で、いま流れている項目を最初から聞き直せます。</p>
+  </main>
+  <script src="/reception/player.js?v=1"></script>
+</body>
+</html>

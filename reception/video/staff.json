@@ -1,0 +1,374 @@
+{
+ "duration": 482.873,
+ "chapters": [
+  {
+   "id": "p1_01",
+   "type": "title",
+   "part": 1,
+   "start": 0,
+   "end": 16.31,
+   "speechEnd": 15.31,
+   "title": ""
+  },
+  {
+   "id": "p1_02",
+   "type": "flow",
+   "part": 1,
+   "start": 16.31,
+   "end": 31.82,
+   "speechEnd": 30.82,
+   "title": ""
+  },
+  {
+   "id": "p1_03",
+   "type": "form",
+   "part": 1,
+   "start": 31.82,
+   "end": 39.93,
+   "speechEnd": 39.13,
+   "title": ""
+  },
+  {
+   "id": "p1_04",
+   "type": "form",
+   "part": 1,
+   "start": 39.93,
+   "end": 44.363,
+   "speechEnd": 43.563,
+   "title": ""
+  },
+  {
+   "id": "p1_05",
+   "type": "form",
+   "part": 1,
+   "start": 44.363,
+   "end": 61.673,
+   "speechEnd": 60.873,
+   "title": ""
+  },
+  {
+   "id": "p1_06",
+   "type": "form",
+   "part": 1,
+   "start": 61.673,
+   "end": 70.343,
+   "speechEnd": 69.543,
+   "title": ""
+  },
+  {
+   "id": "p1_07",
+   "type": "form",
+   "part": 1,
+   "start": 70.343,
+   "end": 83.576,
+   "speechEnd": 82.776,
+   "title": ""
+  },
+  {
+   "id": "p1_08",
+   "type": "form",
+   "part": 1,
+   "start": 83.576,
+   "end": 100.609,
+   "speechEnd": 99.609,
+   "title": ""
+  },
+  {
+   "id": "p1_09",
+   "type": "pause",
+   "part": 1,
+   "start": 100.609,
+   "end": 116.319,
+   "speechEnd": 110.319,
+   "title": ""
+  },
+  {
+   "id": "p2_01",
+   "type": "consentIntro",
+   "part": 2,
+   "start": 116.319,
+   "end": 137.752,
+   "speechEnd": 136.752,
+   "title": ""
+  },
+  {
+   "id": "p2_c01",
+   "type": "consent",
+   "part": 2,
+   "start": 137.752,
+   "end": 149.222,
+   "speechEnd": 147.622,
+   "title": "1/27"
+  },
+  {
+   "id": "p2_c02",
+   "type": "consent",
+   "part": 2,
+   "start": 149.222,
+   "end": 162.789,
+   "speechEnd": 161.189,
+   "title": "2/27"
+  },
+  {
+   "id": "p2_c03",
+   "type": "consent",
+   "part": 2,
+   "start": 162.789,
+   "end": 179.555,
+   "speechEnd": 177.955,
+   "title": "3/27"
+  },
+  {
+   "id": "p2_c04",
+   "type": "consent",
+   "part": 2,
+   "start": 179.555,
+   "end": 194.322,
+   "speechEnd": 192.722,
+   "title": "4/27"
+  },
+  {
+   "id": "p2_c05",
+   "type": "consent",
+   "part": 2,
+   "start": 194.322,
+   "end": 201.632,
+   "speechEnd": 200.032,
+   "title": "5/27"
+  },
+  {
+   "id": "p2_c06",
+   "type": "consent",
+   "part": 2,
+   "start": 201.632,
+   "end": 210.065,
+   "speechEnd": 208.465,
+   "title": "6/27"
+  },
+  {
+   "id": "p2_c07",
+   "type": "consent",
+   "part": 2,
+   "start": 210.065,
+   "end": 223.298,
+   "speechEnd": 221.698,
+   "title": "7/27"
+  },
+  {
+   "id": "p2_c08",
+   "type": "consent",
+   "part": 2,
+   "start": 223.298,
+   "end": 232.531,
+   "speechEnd": 230.931,
+   "title": "8/27"
+  },
+  {
+   "id": "p2_c09",
+   "type": "consent",
+   "part": 2,
+   "start": 232.531,
+   "end": 241.131,
+   "speechEnd": 239.531,
+   "title": "9/27"
+  },
+  {
+   "id": "p2_c10",
+   "type": "consent",
+   "part": 2,
+   "start": 241.131,
+   "end": 249.564,
+   "speechEnd": 247.964,
+   "title": "10/27"
+  },
+  {
+   "id": "p2_c11",
+   "type": "consent",
+   "part": 2,
+   "start": 249.564,
+   "end": 259.834,
+   "speechEnd": 258.234,
+   "title": "11/27"
+  },
+  {
+   "id": "p2_c12",
+   "type": "consent",
+   "part": 2,
+   "start": 259.834,
+   "end": 266.504,
+   "speechEnd": 264.904,
+   "title": "12/27"
+  },
+  {
+   "id": "p2_c13",
+   "type": "consent",
+   "part": 2,
+   "start": 266.504,
+   "end": 277.737,
+   "speechEnd": 276.137,
+   "title": "13/27"
+  },
+  {
+   "id": "p2_c14",
+   "type": "consent",
+   "part": 2,
+   "start": 277.737,
+   "end": 285.447,
+   "speechEnd": 283.847,
+   "title": "14/27"
+  },
+  {
+   "id": "p2_c15",
+   "type": "consent",
+   "part": 2,
+   "start": 285.447,
+   "end": 293.317,
+   "speechEnd": 291.717,
+   "title": "15/27"
+  },
+  {
+   "id": "p2_c16",
+   "type": "consent",
+   "part": 2,
+   "start": 293.317,
+   "end": 297.75,
+   "speechEnd": 296.15,
+   "title": "16/27"
+  },
+  {
+   "id": "p2_c17",
+   "type": "consent",
+   "part": 2,
+   "start": 297.75,
+   "end": 307.62,
+   "speechEnd": 306.02,
+   "title": "17/27"
+  },
+  {
+   "id": "p2_c18",
+   "type": "consent",
+   "part": 2,
+   "start": 307.62,
+   "end": 316.62,
+   "speechEnd": 315.02,
+   "title": "18/27"
+  },
+  {
+   "id": "p2_c19",
+   "type": "consent",
+   "part": 2,
+   "start": 316.62,
+   "end": 328.02,
+   "speechEnd": 326.42,
+   "title": "19/27"
+  },
+  {
+   "id": "p2_c20",
+   "type": "consent",
+   "part": 2,
+   "start": 328.02,
+   "end": 338.053,
+   "speechEnd": 336.453,
+   "title": "20/27"
+  },
+  {
+   "id": "p2_c21",
+   "type": "consent",
+   "part": 2,
+   "start": 338.053,
+   "end": 358.253,
+   "speechEnd": 356.653,
+   "title": "21/27"
+  },
+  {
+   "id": "p2_c22",
+   "type": "consent",
+   "part": 2,
+   "start": 358.253,
+   "end": 369.723,
+   "speechEnd": 368.123,
+   "title": "22/27"
+  },
+  {
+   "id": "p2_c23",
+   "type": "consent",
+   "part": 2,
+   "start": 369.723,
+   "end": 376.89,
+   "speechEnd": 375.29,
+   "title": "23/27"
+  },
+  {
+   "id": "p2_c24",
+   "type": "consent",
+   "part": 2,
+   "start": 376.89,
+   "end": 390.456,
+   "speechEnd": 388.856,
+   "title": "24/27"
+  },
+  {
+   "id": "p2_c25",
+   "type": "consent",
+   "part": 2,
+   "start": 390.456,
+   "end": 400.656,
+   "speechEnd": 399.056,
+   "title": "25/27"
+  },
+  {
+   "id": "p2_c26",
+   "type": "consent",
+   "part": 2,
+   "start": 400.656,
+   "end": 406.766,
+   "speechEnd": 405.166,
+   "title": "26/27"
+  },
+  {
+   "id": "p2_c27",
+   "type": "consent",
+   "part": 2,
+   "start": 406.766,
+   "end": 413.436,
+   "speechEnd": 411.836,
+   "title": "27/27"
+  },
+  {
+   "id": "p2_90",
+   "type": "agree",
+   "part": 2,
+   "start": 413.436,
+   "end": 445.069,
+   "speechEnd": 443.869,
+   "title": ""
+  },
+  {
+   "id": "p2_91",
+   "type": "consentSign",
+   "part": 2,
+   "start": 445.069,
+   "end": 455.436,
+   "speechEnd": 454.236,
+   "title": ""
+  },
+  {
+   "id": "p2_92",
+   "type": "check",
+   "part": 2,
+   "start": 455.436,
+   "end": 473.703,
+   "speechEnd": 472.203,
+   "title": ""
+  },
+  {
+   "id": "p2_93",
+   "type": "outro",
+   "part": 2,
+   "start": 473.703,
+   "end": 482.873,
+   "speechEnd": 480.373,
+   "title": ""
+  }
+ ]
+}
