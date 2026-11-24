@@ -1945,7 +1945,7 @@ footer {
 .large-group-table tr:last-child td { border-bottom:none; }
 .large-group-box .large-group-note { margin:8px 0 0; font-size:12px; color:var(--sub); }
 .large-group-cta { margin-top:10px; text-align:center; }
-.large-group-cta a { display:inline-block; padding:8px 18px; border-radius:999px; background:#06C755; color:#fff; font-weight:700; font-size:14px; text-decoration:none; }
+.large-group-cta a { display:inline-block; padding:8px 18px; border-radius:999px; background:#E6729C; color:#fff; font-weight:700; font-size:14px; text-decoration:none; }
 /* 終日貸切プラン（横幅いっぱい） */
 .booth-use-example { margin:0 0 40px; padding:26px; border-radius:20px; background:#fffafc; border:1px solid #FFD6E8; text-align:center; }
 .booth-use-example h3 { margin:0 0 20px; color:#D97A8F; }
@@ -2052,3 +2052,9 @@ footer {
   }
   .booth-showcase > .booth-thumb-carousel { display:block !important; margin-top:-8px; }
 }
+
+.large-group-check { border:1px dashed #F3A9C0; background:#FFF7FA; border-radius:12px; padding:12px 14px; margin-bottom:12px; }
+.large-group-check ul { margin:6px 0 8px; padding-left:1.2em; font-size:13px; line-height:1.7; }
+.large-group-check p b { color:#D0577F; }
+.large-group-check > p { font-size:14px; padding-left:0; margin:0; color:#3a3a3a; }
+.large-group-check > p b { font-size:15px; }

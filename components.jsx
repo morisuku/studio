@@ -336,7 +336,7 @@ function Pricing() {
 
         <div className="large-group-box" aria-label="9〜15名の料金">
           <h4>完全貸切プラン｜9〜15名でご利用の場合</h4>
-          <p>9人目から<b>1名につき＋¥3,000</b>で、完全貸切プランをご利用いただけます。<span className="mobile-nowrap">平日6時間・休日5時間のみ</span>（3時間は不可）・公式LINEで受付です。</p>
+          <p>9人目から<b>1名につき＋¥3,000</b>で、完全貸切プランをご利用いただけます。<span className="mobile-nowrap">平日6時間・休日5時間のみ</span>（3時間は不可）。予約フォームからそのままお申込みいただけます。</p>
           <table className="large-group-table">
             <thead><tr><th>人数</th><th>平日6時間</th><th>休日5時間</th></tr></thead>
             <tbody>
@@ -349,9 +349,9 @@ function Pricing() {
               <tr><td>15名</td><td>¥41,000</td><td>¥45,000</td></tr>
             </tbody>
           </table>
-          <p className="large-group-note">※更衣室・メイクスペースが混み合う、1人あたりの撮影時間が短くなるなど、大人数ならではの注意点をご説明し、ご了承いただいた上での受付となります。</p>
+          <p className="large-group-note">※更衣室・メイクスペースが混み合う、1人あたりの撮影時間が短くなるなど、大人数ならではの注意点があります。予約フォームで注意点にご同意いただいた上での受付となります。</p>
           <div className="large-group-cta">
-            <a href="https://lin.ee/xu4F3wW" target="_blank" rel="noopener noreferrer">公式LINEで相談する →</a>
+            <a href="#booking">予約フォームへ →</a>
           </div>
         </div>
 
@@ -446,7 +446,7 @@ function Pricing() {
           ※料金はすべて税込価格です。<br />
           2ブース確保プランは同時間帯最大2組です。予約したブースを他グループと共用することはありません。<br />
           人数にはコスプレイヤー、カメラマン、アシスタント、見学者、付き添いをすべて含みます。<br />
-          5名以上は完全貸切プランをご利用ください（最大15名）。9名以上は公式LINEで受け付け、9人目から1名につき¥3,000の追加料金となります。商用利用は事前にご相談ください。
+          5名以上は完全貸切プランをご利用ください（最大15名）。9名以上は平日6時間・休日5時間のみで、9人目から1名につき¥3,000の追加料金となります。商用利用は事前にご相談ください。
         </div>
       </div>
     </section>

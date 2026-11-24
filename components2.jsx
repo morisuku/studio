@@ -285,6 +285,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
   const [couponStatus, setCouponStatus] = useState2({ state:"idle", message:"", discount:0, remaining:null, name:"" });
   const [booths, setBooths] = useState2([]);
   const [agreed, setAgreed] = useState2(false);
+  const [largeGroupAgreed, setLargeGroupAgreed] = useState2(false);
   const [confirmOpen, setConfirmOpen] = useState2(false);
   const reservationHolderIsMinor = validatedAge !== "" && Number(validatedAge) <= 18;
   const xAccountValid = /^@[A-Za-z0-9_]{1,15}$/.test(xAccount);
@@ -386,7 +387,8 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
     if (isWeekend && plan.includes("weekday")) {
       setPlan(prefix + "-weekend-1slot");
     } else if (!isWeekend && plan.includes("weekend")) {
-      setPlan(prefix + "-weekday-1slot");
+      if (people > 8) changePlan("private-weekday-2slot");
+      else setPlan(prefix + "-weekday-1slot");
     }
     // プレオープン期間外の日で無料撮影が選ばれていたら解除
     if (!isPreopen && shooting === "free-photo-3h") {
@@ -395,11 +397,22 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
   }, [selectedDate]);
 
   React.useEffect(() => {
-    if (people > 4 && !isPrivatePlan(plan)) {
-      setPlan(isWeekend ? "private-weekend-1slot" : "private-weekday-1slot");
+    if (people > 8) {
+      // 9〜15名は完全貸切の平日6時間・休日5時間のみ
+      if (plan !== "private-weekday-2slot" && plan !== "private-weekend-1slot") {
+        changePlan(isWeekend ? "private-weekend-1slot" : "private-weekday-2slot");
+      }
       setBooths([]);
+    } else {
+      setLargeGroupAgreed(false);
+      if (people > 4 && !isPrivatePlan(plan)) {
+        setPlan(isWeekend ? "private-weekend-1slot" : "private-weekday-1slot");
+        setBooths([]);
+      }
     }
   }, [people]);
+  const isLargeGroup = people > 8;
+  const extraPeopleFee = Math.max(0, people - 8) * 3000;
 
   const reservedBooths = new Set(dayBookings
     .filter(b => bookingOverlaps(b, time, plan))
@@ -418,6 +431,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
     && (isPrivatePlan(plan) || (booths.length >= 1 && booths.length <= 2))
     && SLOTS.find(s => s.time === time) && !SLOTS.find(s => s.time === time)?.disabled
     && (!plan.endsWith("weekday-2slot") || currentSlot?.allow6h)
+    && (!isLargeGroup || ((plan === "private-weekday-2slot" || plan === "private-weekend-1slot") && largeGroupAgreed))
     && (!shootingUnavailable || shooting === "none")
     && (isPhotoServiceOpen || shooting === "none")
     && (!normalizedCouponCode || couponStatus.state === "valid");
@@ -467,7 +481,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
   const selectedPlan = planDetails[plan] || { label:plan, price:0 };
   const selectedShooting = shootingDetails[shooting] || { label:shooting, price:0 };
   const couponDiscount = couponStatus.state === "valid" ? couponStatus.discount : 0;
-  const totalPrice = selectedPlan.price + selectedShooting.price - couponDiscount;
+  const totalPrice = selectedPlan.price + extraPeopleFee + selectedShooting.price - couponDiscount;
   const boothLabels = booths.map(id => SELECTABLE_BOOTHS.find(b => b.id === id)?.label).filter(Boolean);
 
   const submit = (e) => {
@@ -508,7 +522,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
     const booking = {
       id: "B-" + Date.now().toString(36).toUpperCase(),
       date: utilToISO(selectedDate),
-      time, plan, people,
+      time, plan, people, largeGroupAgreed: isLargeGroup && largeGroupAgreed,
       name, kana, age, groupHasMinor, xAccount,
       email, phone, note, shooting, booths,
       couponCode: couponStatus.state === "valid" ? normalizedCouponCode : "",
@@ -527,7 +541,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
         onBooked(booking);
         setName(""); setKana(""); setAge(""); setValidatedAge("");
         setGroupHasMinor(false); setMinorAutoChecked(false);
-        setEmail(""); setPhone(""); setXAccount(""); setNote(""); setShooting("none"); setBooths([]); setAgreed(false);
+        setEmail(""); setPhone(""); setXAccount(""); setNote(""); setShooting("none"); setBooths([]); setAgreed(false); setLargeGroupAgreed(false);
         setCouponCode(""); setCouponStatus({ state:"idle", message:"", discount:0, remaining:null, name:"" });
         if (result.warning) alert(result.warning);
       } else {
@@ -567,9 +581,9 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
               {!isWeekend && people <= 4 && <option value="shared-weekday-1slot">2ブース確保・平日3h / ¥7,000</option>}
               {!isWeekend && time !== "19:30" && people <= 4 && <option value="shared-weekday-2slot">2ブース確保・平日6h / ¥12,000</option>}
               {isWeekend && people <= 4 && <option value="shared-weekend-1slot">2ブース確保・休日5h / ¥14,000</option>}
-              {!isWeekend && <option value="private-weekday-1slot">完全貸切・平日3h / ¥12,000</option>}
-              {!isWeekend && time !== "19:30" && <option value="private-weekday-2slot">完全貸切・平日6h / ¥20,000</option>}
-              {isWeekend && <option value="private-weekend-1slot">完全貸切・休日5h / ¥24,000</option>}
+              {!isWeekend && !isLargeGroup && <option value="private-weekday-1slot">完全貸切・平日3h / ¥12,000</option>}
+              {!isWeekend && time !== "19:30" && <option value="private-weekday-2slot">完全貸切・平日6h / ¥{(20000 + extraPeopleFee).toLocaleString()}{isLargeGroup ? `（${people}名）` : ""}</option>}
+              {isWeekend && <option value="private-weekend-1slot">完全貸切・休日5h / ¥{(24000 + extraPeopleFee).toLocaleString()}{isLargeGroup ? `（${people}名）` : ""}</option>}
             </select>
           </div>
         </div>
@@ -637,8 +651,11 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
               <option value={6}>6名</option>
               <option value={7}>7名</option>
               <option value={8}>8名</option>
+              {[9, 10, 11, 12, 13, 14, 15].map(n => (
+                <option key={n} value={n}>{n}名（+¥{((n - 8) * 3000).toLocaleString()}）</option>
+              ))}
             </select>
-            <p className="form-help">カメラマン、アシスタント、見学者、付き添いを含む全員の人数です。5名以上は完全貸切になります。9名以上（最大15名）の場合は、<a href="https://lin.ee/xu4F3wW" target="_blank" rel="noopener noreferrer">公式LINE</a>でご相談ください（9人目から1名につき¥3,000追加）。</p>
+            <p className="form-help">カメラマン、アシスタント、見学者、付き添いを含む全員の人数です。5名以上は完全貸切になります。9〜15名は完全貸切の平日6時間・休日5時間のみで、9人目から1名につき¥3,000が加算されます。</p>
           </div>
         </div>
 
@@ -757,6 +774,22 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
           <textarea value={note} onChange={e=>setNote(e.target.value)} placeholder={isWinterPerk ? "例）冬の特典：有料ライト無料 希望" : "撮影サービスの詳細、商用利用について、など"} />
         </div>
 
+        {isLargeGroup && (
+          <div className="terms-check large-group-check">
+            <p><b>9名以上でご利用の方へ</b><br />
+              大人数でのご利用のため、次の点をご了承ください。</p>
+            <ul>
+              <li>更衣室・メイクスペースが混み合い、着替えやメイクに時間がかかります。</li>
+              <li>1人あたりの撮影時間が短くなります。ブースは譲り合ってご利用ください。</li>
+              <li>予約代表者は、当日来店する全員に利用規約の内容を周知してください。</li>
+            </ul>
+            <label>
+              <input type="checkbox" checked={largeGroupAgreed} onChange={e => setLargeGroupAgreed(e.target.checked)} />
+              <span>上記の大人数利用の注意点を確認し、了承しました。</span>
+            </label>
+          </div>
+        )}
+
         <div className="terms-check">
           <label>
             <input
@@ -787,6 +820,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
               <div><dt>プラン</dt><dd>{selectedPlan.label}</dd></div>
               <div><dt>利用ブース</dt><dd>{isPrivatePlan(plan) ? "全ブース（完全貸切）" : boothLabels.join("・")}</dd></div>
               <div><dt>利用人数</dt><dd>{people}名</dd></div>
+              {isLargeGroup && <div><dt>追加人数料金</dt><dd>¥{extraPeopleFee.toLocaleString()}（9人目から1名¥3,000 × {people - 8}名）</dd></div>}
               <div><dt>撮影サービス</dt><dd>{selectedShooting.label}</dd></div>
               {couponStatus.state === "valid" && <div><dt>クーポン</dt><dd>{couponStatus.name}<br /><span className="coupon-confirm-discount">−¥{couponDiscount.toLocaleString()}</span></dd></div>}
               <div className="booking-confirm-total"><dt>料金合計</dt><dd>¥{totalPrice.toLocaleString()}<small>（当日現金払い）</small></dd></div>
