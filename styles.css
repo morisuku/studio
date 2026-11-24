@@ -1934,6 +1934,19 @@ footer {
 .pricing-price-list b { white-space:nowrap; font-size:20px; color:#FF5C8D; }
 .pricing-plan-card.private .pricing-price-list b { color:#4455AA; }
 .pricing-people { text-align:center; font-weight:700; color:#3a3a3a !important; }
+.large-group-box { max-width:720px; margin:24px auto 32px; padding:18px 18px 16px; border:1px dashed #F3A9C0; border-radius:14px; background:#FFF7FA; }
+.large-group-box h4 { margin:0 0 8px; font-size:17px; text-align:center; color:#D0577F; }
+.large-group-box p { font-size:14px; line-height:1.7; margin:0 0 10px; text-align:center; }
+.large-group-box p b { color:#D0577F; }
+.large-group-table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; border-radius:10px; overflow:hidden; }
+.large-group-table th, .large-group-table td { padding:6px 4px; text-align:center; border-bottom:1px solid #F6D9E3; }
+.large-group-table th { background:#FCE4EC; color:#8A3A55; font-size:12px; font-weight:700; }
+.large-group-table td:not(:first-child) { font-weight:700; color:#3a3a3a; }
+.large-group-table tr:last-child td { border-bottom:none; }
+.large-group-box .large-group-note { margin:8px 0 0; font-size:12px; color:var(--sub); }
+.large-group-cta { margin-top:10px; text-align:center; }
+.large-group-cta a { display:inline-block; padding:8px 18px; border-radius:999px; background:#06C755; color:#fff; font-weight:700; font-size:14px; text-decoration:none; }
+/* 終日貸切プラン（横幅いっぱい） */
 .booth-use-example { margin:0 0 40px; padding:26px; border-radius:20px; background:#fffafc; border:1px solid #FFD6E8; text-align:center; }
 .booth-use-example h3 { margin:0 0 20px; color:#D97A8F; }
 .booth-example-flow { display:flex; align-items:stretch; justify-content:center; gap:12px; margin-bottom:20px; }

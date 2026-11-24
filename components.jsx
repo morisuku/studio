@@ -89,7 +89,7 @@ function Hero({ showSparkles }) {
           </div>
           <div className="stats">
             <div className="stat"><div className="num">5</div><div className="lbl">個性派ブース</div></div>
-            <div className="stat"><div className="num">~8</div><div className="lbl">名まで利用可</div></div>
+            <div className="stat"><div className="num">~15</div><div className="lbl">名まで利用可</div></div>
             <div className="stat"><div className="num">3h<span style={{fontSize:16}}>〜</span></div><div className="lbl">からご利用</div></div>
           </div>
         </div>
@@ -306,7 +306,7 @@ function Pricing() {
           <h2>選べる2つの<br />スタジオ利用プラン</h2>
           <p>もりすくスタジオでは、撮影内容や利用人数に合わせて選べる2つのプランをご用意しています。<br />
           少人数で利用する場合は、4つのコンセプトブースからお好きな2ブースを確保できる<br className="mobile-br" />「2ブース確保プラン」。<br />
-          全ブースを自由に利用したい場合や、5名以上で利用する場合は「完全貸切プラン」を<br className="mobile-br" />ご利用ください。</p>
+          全ブースを自由に利用したい場合や、5名以上で利用する場合は「完全貸切プラン」を<br className="mobile-br" />ご利用ください（最大15名・9名以上は人数追加料金あり）。</p>
         </div>
 
         <div className="pricing-plan-grid">
@@ -330,8 +330,29 @@ function Pricing() {
               <div><span>平日貸切6時間</span><b>¥20,000</b></div>
               <div><span>休日貸切5時間</span><b>¥24,000</b></div>
             </div>
-            <p className="pricing-people">1〜8名／5名以上はこちら</p>
+            <p className="pricing-people">1〜15名／5名以上はこちら</p>
           </article>
+        </div>
+
+        <div className="large-group-box" aria-label="9〜15名の料金">
+          <h4>完全貸切プラン｜9〜15名でご利用の場合</h4>
+          <p>9人目から<b>1名につき＋¥3,000</b>で、完全貸切プランをご利用いただけます。<span className="mobile-nowrap">平日6時間・休日5時間のみ</span>（3時間は不可）・公式LINEで受付です。</p>
+          <table className="large-group-table">
+            <thead><tr><th>人数</th><th>平日6時間</th><th>休日5時間</th></tr></thead>
+            <tbody>
+              <tr><td>9名</td><td>¥23,000</td><td>¥27,000</td></tr>
+              <tr><td>10名</td><td>¥26,000</td><td>¥30,000</td></tr>
+              <tr><td>11名</td><td>¥29,000</td><td>¥33,000</td></tr>
+              <tr><td>12名</td><td>¥32,000</td><td>¥36,000</td></tr>
+              <tr><td>13名</td><td>¥35,000</td><td>¥39,000</td></tr>
+              <tr><td>14名</td><td>¥38,000</td><td>¥42,000</td></tr>
+              <tr><td>15名</td><td>¥41,000</td><td>¥45,000</td></tr>
+            </tbody>
+          </table>
+          <p className="large-group-note">※更衣室・メイクスペースが混み合う、1人あたりの撮影時間が短くなるなど、大人数ならではの注意点をご説明し、ご了承いただいた上での受付となります。</p>
+          <div className="large-group-cta">
+            <a href="https://lin.ee/xu4F3wW" target="_blank" rel="noopener noreferrer">公式LINEで相談する →</a>
+          </div>
         </div>
 
         <div className="booth-use-example" aria-label="2ブース確保プランの利用例">
@@ -425,7 +446,7 @@ function Pricing() {
           ※料金はすべて税込価格です。<br />
           2ブース確保プランは同時間帯最大2組です。予約したブースを他グループと共用することはありません。<br />
           人数にはコスプレイヤー、カメラマン、アシスタント、見学者、付き添いをすべて含みます。<br />
-          5名以上は完全貸切プランをご利用ください（最大8名）。商用利用は事前にご相談ください。
+          5名以上は完全貸切プランをご利用ください（最大15名）。9名以上は公式LINEで受け付け、9人目から1名につき¥3,000の追加料金となります。商用利用は事前にご相談ください。
         </div>
       </div>
     </section>

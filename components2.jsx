@@ -638,7 +638,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
               <option value={7}>7名</option>
               <option value={8}>8名</option>
             </select>
-            <p className="form-help">カメラマン、アシスタント、見学者、付き添いを含む全員の人数です。5名以上は完全貸切になります。</p>
+            <p className="form-help">カメラマン、アシスタント、見学者、付き添いを含む全員の人数です。5名以上は完全貸切になります。9名以上（最大15名）の場合は、<a href="https://lin.ee/xu4F3wW" target="_blank" rel="noopener noreferrer">公式LINE</a>でご相談ください（9人目から1名につき¥3,000追加）。</p>
           </div>
         </div>
 
