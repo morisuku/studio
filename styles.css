@@ -2058,3 +2058,7 @@ footer {
 .large-group-check p b { color:#D0577F; }
 .large-group-check > p { font-size:14px; padding-left:0; margin:0; color:#3a3a3a; }
 .large-group-check > p b { font-size:15px; }
+.next-discount { border:1px solid #a9dcc5; background:#edf9f3; border-radius:12px; padding:12px 14px; }
+.form-row .next-discount-check { display:flex; align-items:center; gap:10px; margin:0; cursor:pointer; color:#237a57; font-size:14px; }
+.form-row .next-discount-check input { width:18px; height:18px; flex:none; margin:0; }
+.next-discount .form-help { margin:6px 0 0; }

@@ -283,6 +283,9 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
   const [shooting, setShooting] = useState2("none");
   const [couponCode, setCouponCode] = useState2("");
   const [couponStatus, setCouponStatus] = useState2({ state:"idle", message:"", discount:0, remaining:null, name:"" });
+  // 次回割引（受付で登録されたX IDのみ表示）
+  const [nextDiscount, setNextDiscount] = useState2({ state:"idle", discount:0, name:"" });
+  const [wantNextDiscount, setWantNextDiscount] = useState2(false);
   const [booths, setBooths] = useState2([]);
   const [agreed, setAgreed] = useState2(false);
   const [largeGroupAgreed, setLargeGroupAgreed] = useState2(false);
@@ -290,6 +293,8 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
   const reservationHolderIsMinor = validatedAge !== "" && Number(validatedAge) <= 18;
   const xAccountValid = /^@[A-Za-z0-9_]{1,15}$/.test(xAccount);
   const normalizedCouponCode = couponCode.trim().toUpperCase();
+  const nextDiscountAvailable = nextDiscount.state === "available";
+  const useNextDiscount = nextDiscountAvailable && wantNextDiscount;
 
   const changeAge = (value) => {
     const nextAge = value.replace(/[^0-9]/g, "");
@@ -434,7 +439,35 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
     && (!isLargeGroup || ((plan === "private-weekday-2slot" || plan === "private-weekend-1slot") && largeGroupAgreed))
     && (!shootingUnavailable || shooting === "none")
     && (isPhotoServiceOpen || shooting === "none")
-    && (!normalizedCouponCode || couponStatus.state === "valid");
+    && (!normalizedCouponCode || couponStatus.state === "valid")
+    && !(wantNextDiscount && nextDiscount.state === "checking");
+
+  // X IDと利用日がそろったら、次回割引が使えるか確認する
+  React.useEffect(() => {
+    if (!xAccountValid || !selectedDate) {
+      setNextDiscount({ state:"idle", discount:0, name:"" });
+      return;
+    }
+    let cancelled = false;
+    setNextDiscount({ state:"checking", discount:0, name:"" });
+    const timer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ action:"nextDiscountStatus", xAccount, date:selectedISO });
+        const res = await fetch(GAS_URL + "?" + params.toString() + "&t=" + Date.now());
+        const result = await res.json();
+        if (cancelled) return;
+        setNextDiscount(result.available === true
+          ? { state:"available", discount:Number(result.discount || 0), name:result.name || "次回割引" }
+          : { state:"none", discount:0, name:"" });
+      } catch (err) {
+        if (!cancelled) setNextDiscount({ state:"none", discount:0, name:"" });
+      }
+    }, 600);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [xAccount, xAccountValid, selectedISO]);
+
+  // 別のIDに変えたときは選び直してもらう
+  React.useEffect(() => { setWantNextDiscount(false); }, [xAccount]);
 
   React.useEffect(() => {
     if ((shootingUnavailable || !isPhotoServiceOpen) && shooting !== "none") setShooting("none");
@@ -481,7 +514,8 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
   const selectedPlan = planDetails[plan] || { label:plan, price:0 };
   const selectedShooting = shootingDetails[shooting] || { label:shooting, price:0 };
   const couponDiscount = couponStatus.state === "valid" ? couponStatus.discount : 0;
-  const totalPrice = selectedPlan.price + extraPeopleFee + selectedShooting.price - couponDiscount;
+  const nextDiscountAmount = useNextDiscount ? nextDiscount.discount : 0;
+  const totalPrice = selectedPlan.price + extraPeopleFee + selectedShooting.price - couponDiscount - nextDiscountAmount;
   const boothLabels = booths.map(id => SELECTABLE_BOOTHS.find(b => b.id === id)?.label).filter(Boolean);
 
   const submit = (e) => {
@@ -526,6 +560,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
       name, kana, age, groupHasMinor, xAccount,
       email, phone, note, shooting, booths,
       couponCode: couponStatus.state === "valid" ? normalizedCouponCode : "",
+      useNextDiscount,
       submittedAt: new Date().toISOString(),
     };
     setSubmitting(true);
@@ -541,7 +576,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
         onBooked(booking);
         setName(""); setKana(""); setAge(""); setValidatedAge("");
         setGroupHasMinor(false); setMinorAutoChecked(false);
-        setEmail(""); setPhone(""); setXAccount(""); setNote(""); setShooting("none"); setBooths([]); setAgreed(false); setLargeGroupAgreed(false);
+        setEmail(""); setPhone(""); setXAccount(""); setWantNextDiscount(false); setNote(""); setShooting("none"); setBooths([]); setAgreed(false); setLargeGroupAgreed(false);
         setCouponCode(""); setCouponStatus({ state:"idle", message:"", discount:0, remaining:null, name:"" });
         if (result.warning) alert(result.warning);
       } else {
@@ -676,6 +711,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
             type="text"
             value={xAccount}
             onChange={e=>setXAccount(e.target.value.replace(/\s/g, ""))}
+            onBlur={()=>setXAccount(current => /^[A-Za-z0-9_]{1,15}$/.test(current) ? "@" + current : current.replace(/^＠/, "@"))}
             placeholder="@morisuku_studio"
             autoCapitalize="none"
             autoCorrect="off"
@@ -722,6 +758,21 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
           )}
         </div>
 
+        {nextDiscountAvailable && (
+          <div className="form-row next-discount">
+            <label className="next-discount-check">
+              <input type="checkbox" checked={wantNextDiscount} disabled={!!normalizedCouponCode}
+                onChange={e => setWantNextDiscount(e.target.checked)} />
+              <span><b>🎁 次回割引を使う（−¥{nextDiscount.discount.toLocaleString()}）</b></span>
+            </label>
+            <p className="form-help">
+              {normalizedCouponCode
+                ? "クーポンコードとは併用できません。使う場合はクーポンコードを消してください。"
+                : "前回ご来店時の特典「次回1,000円OFF」をご利用いただけます（クーポンコードとの併用不可）。"}
+            </p>
+          </div>
+        )}
+
         <div className="form-row coupon-field">
           <label>クーポンコード（お持ちの方のみ）</label>
           <div className="coupon-input-row">
@@ -732,12 +783,13 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
                 setCouponCode(e.target.value.replace(/\s/g, "").toUpperCase());
                 setCouponStatus({ state:"idle", message:"", discount:0, remaining:null, name:"" });
               }}
-              placeholder="クーポンコードを入力"
+              disabled={useNextDiscount}
+              placeholder={useNextDiscount ? "次回割引と併用できません" : "クーポンコードを入力"}
               autoCapitalize="characters"
               autoCorrect="off"
               spellCheck="false"
             />
-            <button type="button" onClick={applyCoupon} disabled={couponStatus.state === "checking"}>適用する</button>
+            <button type="button" onClick={applyCoupon} disabled={couponStatus.state === "checking" || useNextDiscount}>適用する</button>
           </div>
           {couponStatus.message && (
             <p className={`coupon-message ${couponStatus.state}`}>{couponStatus.message}</p>
@@ -823,6 +875,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
               {isLargeGroup && <div><dt>追加人数料金</dt><dd>¥{extraPeopleFee.toLocaleString()}（9人目から1名¥3,000 × {people - 8}名）</dd></div>}
               <div><dt>撮影サービス</dt><dd>{selectedShooting.label}</dd></div>
               {couponStatus.state === "valid" && <div><dt>クーポン</dt><dd>{couponStatus.name}<br /><span className="coupon-confirm-discount">−¥{couponDiscount.toLocaleString()}</span></dd></div>}
+              {useNextDiscount && <div><dt>次回割引</dt><dd>{nextDiscount.name}<br /><span className="coupon-confirm-discount">−¥{nextDiscountAmount.toLocaleString()}</span></dd></div>}
               <div className="booking-confirm-total"><dt>料金合計</dt><dd>¥{totalPrice.toLocaleString()}<small>（当日現金払い）</small></dd></div>
               <div><dt>お名前</dt><dd>{name}（{kana}）</dd></div>
               <div><dt>年齢</dt><dd>{age}歳</dd></div>
