@@ -1139,7 +1139,7 @@ function SNS() {
           <h2>#もりすくスタジオ</h2>
           <p>Instagram・X で最新の撮影事例を発信中です。</p>
         </div>
-        <div style={{display:"flex", gap:14, justifyContent:"center", marginBottom: 12}}>
+        <div style={{display:"flex", flexWrap:"wrap", gap:14, justifyContent:"center", marginBottom: 12}}>
           <a href="https://www.instagram.com/morisuku_studio/" target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{fontSize:13}}>Instagram @morisuku_studio</a>
           <a href="https://x.com/morisuku_studio" target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{fontSize:13}}>X @morisuku_studio</a>
         </div>

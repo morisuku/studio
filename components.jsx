@@ -75,12 +75,17 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero-inner">
+        <h1>
+          <span className="hero-eyebrow"><span>香川県高松市のコスプレ専用撮影スタジオ<br />もりすくスタジオ · 2026.8 OPEN</span></span>
+          <span className="hero-catch">ときめきを<br />
+          <span style={{whiteSpace:"nowrap"}}><em>そのまま</em>、写真に。</span></span>
+        </h1>
+        <div className="hero-photos">
+          <img src="assets/hero-neon.webp" width="1200" height="900" fetchpriority="high" alt="もりすくスタジオのネオンブース（アメリカンダイナー風）" />
+          <img src="assets/hero-pink.webp" width="720" height="540" alt="もりすくスタジオのクラシックピンクブース" />
+          <img src="assets/hero-china.webp" width="720" height="540" alt="もりすくスタジオの中華ブース" />
+        </div>
         <div className="hero-copy">
-          <h1>
-            <span className="hero-eyebrow"><span>香川県高松市のコスプレ専用撮影スタジオ<br />もりすくスタジオ · 2026.8 OPEN</span></span>
-            <span className="hero-catch">ときめきを<br />
-            <span style={{whiteSpace:"nowrap"}}><em>そのまま</em>、写真に。</span></span>
-          </h1>
           <p className="lead">
             クラシックな可愛いピンクブースから、ネオンきらめくアメリカンダイナーブース、そして朱色の中華部屋まで。
             ひとつのスタジオで、5つの世界観を自由に行き来できるコスプレ専用スタジオです。
