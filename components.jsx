@@ -62,27 +62,34 @@ function Nav() {
 }
 
 // ───────── HERO ─────────
-function Hero({ showSparkles }) {
+// クリスマスツリーの案内は設置期間の最終日まで表示する
+const XMAS_END_ISO = "2026-12-25";
+function useXmasNotice() {
+  const [show, setShow] = useState(false);
+  useEffect(() => { setShow(toISO(new Date()) <= XMAS_END_ISO); }, []);
+  return show;
+}
+
+function Hero() {
+  const showXmas = useXmasNotice();
   return (
     <section className="hero" id="top">
       <div className="hero-inner">
         <div className="hero-copy">
-          <div className="hero-eyebrow">
-            <span>morisuku studio · 2026.8 OPEN<br />香川県高松市一宮町151-1</span>
-          </div>
           <h1>
-            ときめきを<br />
-            <span style={{whiteSpace:"nowrap"}}><em>そのまま</em>、写真に。</span>
+            <span className="hero-eyebrow"><span>香川県高松市のコスプレ専用撮影スタジオ<br />もりすくスタジオ · 2026.8 OPEN</span></span>
+            <span className="hero-catch">ときめきを<br />
+            <span style={{whiteSpace:"nowrap"}}><em>そのまま</em>、写真に。</span></span>
           </h1>
           <p className="lead">
             クラシックな可愛いピンクブースから、ネオンきらめくアメリカンダイナーブース、そして朱色の中華部屋まで。
             ひとつのスタジオで、5つの世界観を自由に行き来できるコスプレ専用スタジオです。
           </p>
-          <div style={{margin:"20px 0", padding:"16px 20px", background:"#FFF0F5", border:"1px solid #E6729C", borderRadius:12, lineHeight:1.8}}>
+          {showXmas && <div style={{margin:"20px 0", padding:"16px 20px", background:"#FFF0F5", border:"1px solid #E6729C", borderRadius:12, lineHeight:1.8}}>
             <strong style={{color:"#9B365D"}}>クリスマスツリー設置のお知らせ</strong>
             <p style={{margin:"6px 0 0"}}>2026年10月17日〜12月25日（予定）、クラシックピンクブースにクリスマスツリーを設置します。</p>
             <a href="#booths" style={{color:"#9B365D", textDecoration:"underline"}}>ブース写真のPHOTO 11・12に掲載中 →</a>
-          </div>
+          </div>}
           <div className="hero-ctas">
             <a href="#booths" className="btn btn-outline">ブースを覗く</a>
             <a href="#booking" className="btn btn-primary">予約カレンダーを見る →</a>
@@ -93,11 +100,6 @@ function Hero({ showSparkles }) {
             <div className="stat"><div className="num">3h<span style={{fontSize:16}}>〜</span></div><div className="lbl">からご利用</div></div>
           </div>
         </div>
-        <div className="hero-visual">
-          <div className="hero-card c1 hero-card-photo"><img src="assets/booth-classic-pink.png" alt="クラシックピンクのサンプル" /></div>
-          <div className="hero-card c2 hero-card-photo"><img src="assets/booth-neon.png" alt="ネオンブースのサンプル" /></div>
-          <div className="hero-card c3 hero-card-photo"><img src="assets/booth-paper.png" alt="カラーペーパーブースのサンプル" /></div>
-        </div>
       </div>
     </section>
   );
@@ -107,6 +109,7 @@ function Hero({ showSparkles }) {
 function BoothShowcase() {
   const [active, setActive] = useState(0);
   const [photoIdx, setPhotoIdx] = useState(0);
+  const showXmas = useXmasNotice();
   const thumbRailRef = useRef(null);
   const thumbDraggingRef = useRef(false);
   const thumbDragLastXRef = useRef(0);
@@ -228,7 +231,7 @@ function BoothShowcase() {
           <div className="booth-media-column">
             <div className="booth-visual booth-photo-visual" style={{"--booth-accent": booth.accent}}
                  onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
-              <img src={mainImage} alt={`${booth.name}のサンプル写真 ${photoIdx+1}`} decoding="async"
+              <img src={mainImage} alt={`もりすくスタジオ ${booth.name}のコスプレ撮影写真 ${photoIdx+1}`} decoding="async"
                    onError={(e) => { if (e.target.src.indexOf(booth.image) === -1) e.target.src = booth.image; }} />
               <button className="booth-arrow booth-arrow-prev" onClick={prevPhoto} aria-label="前の写真">‹</button>
               <button className="booth-arrow booth-arrow-next" onClick={nextPhoto} aria-label="次の写真">›</button>
@@ -242,13 +245,14 @@ function BoothShowcase() {
             </div>
 
           </div>
-          <div className="booth-info">
+          {BOOTHS.map((b, i) => (
+          <div className="booth-info" key={b.id} style={i === active ? undefined : {display:"none"}}>
             <h3>
-              <span className="num">{booth.num} · {booth.subtitle}</span>
-              {booth.name}
+              <span className="num">{b.num} · {b.subtitle}</span>
+              {b.name}
             </h3>
-            <p className="desc">{booth.desc}</p>
-            {booth.id === "classic-pink" && (
+            <p className="desc">{b.desc}</p>
+            {showXmas && b.id === "classic-pink" && (
               <div style={{margin:"16px 0", padding:16, background:"#FFF0F5", border:"1px solid #E6729C", borderRadius:12, lineHeight:1.8}}>
                 <strong style={{color:"#9B365D"}}>期間限定・クリスマスツリー</strong>
                 <p style={{margin:"6px 0 10px"}}>設置期間：2026年10月17日〜12月25日（予定）<br />クリスマスツリーの写真はPHOTO 11・12をご覧ください。</p>
@@ -258,12 +262,13 @@ function BoothShowcase() {
               </div>
             )}
             <div className="booth-tags">
-              {booth.tags.map(t => <span key={t} className="booth-tag">#{t}</span>)}
+              {b.tags.map(t => <span key={t} className="booth-tag">#{t}</span>)}
             </div>
             <ul className="booth-features">
-              {booth.features.map((f,i) => <li key={i}>{f}</li>)}
+              {b.features.map((f,n) => <li key={n}>{f}</li>)}
             </ul>
           </div>
+          ))}
 
           {/* 最大12枚・1列・無限ループのサムネイル */}
           <div className="booth-thumb-carousel">
@@ -277,7 +282,7 @@ function BoothShowcase() {
                          data-photo-index={i}
                          className={`booth-mini booth-mini-photo ${i===photoIdx?"active":""}`}
                     >
-                      <img src={p} alt={copy === 1 ? `${booth.name}のサンプル写真 ${i+1}` : ""} draggable="false" loading="lazy" decoding="async"
+                      <img src={p.replace("assets/", "assets/thumbs/")} alt={copy === 1 ? `${booth.name}の写真 ${i+1}` : ""} draggable="false" loading="lazy" decoding="async"
                            onError={(e) => { if (e.target.src.indexOf(booth.image) === -1) e.target.src = booth.image; }} />
                       <span className="booth-mini-label">PHOTO {i+1}</span>
                     </div>

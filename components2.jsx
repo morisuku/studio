@@ -1083,7 +1083,7 @@ function Access() {
         </div>
         <div className="access-grid">
           <div className="access-map">
-            <iframe
+            <iframe title="もりすくスタジオの地図"
               src="https://maps.google.com/maps?q=香川県高松市一宮町151-1&output=embed&hl=ja"
               width="100%" height="100%" style={{border:0, borderRadius:16}} allowFullScreen loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -1146,7 +1146,7 @@ function SNS() {
         <div className="sns-grid">
           {galleryImages.map((src, i) => (
             <button key={src} type="button" className="sns-cell" onClick={() => setActiveImage(i)} aria-label={`写真${i + 1}を拡大表示`}>
-              <img src={src} alt={`もりすくスタジオ 撮影事例 ${i + 1}`} loading="lazy" />
+              <img src={src.replace("assets/gallery/", "assets/thumbs/")} alt={`もりすくスタジオでのコスプレ撮影事例 ${i + 1}`} loading="lazy" />
             </button>
           ))}
         </div>

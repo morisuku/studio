@@ -318,6 +318,13 @@ button { font-family: inherit; cursor: pointer; border: 0; background: 0; }
   letter-spacing: var(--letter);
   margin-bottom: 28px;
 }
+.hero h1 .hero-eyebrow {
+  display: flex; width: fit-content;
+  font-family: var(--font-body);
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+.hero h1 .hero-catch { display: block; }
 .hero h1 .accent-font {
   display: block;
   color: var(--pink-deep);
@@ -849,7 +856,7 @@ section { padding: 72px 0; position: relative; }
   gap: 30px;
   align-items: start;
 }
-@media (max-width: 960px) { .booking-layout { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .booking-layout { grid-template-columns: minmax(0, 1fr); } }
 
 .calendar {
   padding: 28px;
