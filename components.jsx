@@ -359,7 +359,7 @@ function Pricing() {
               <tr><td>15名</td><td>¥41,000</td><td>¥45,000</td></tr>
             </tbody>
           </table>
-          <p className="large-group-note">※更衣室・メイクスペースが混み合う、1人あたりの撮影時間が短くなるなど、大人数ならではの注意点があります。予約フォームで注意点にご同意いただいた上での受付となります。</p>
+          <p className="large-group-note">※更衣室が混み合う、1人あたりの撮影時間が短くなるなど、大人数ならではの注意点があります。予約フォームで注意点にご同意いただいた上での受付となります。</p>
           <div className="large-group-cta">
             <a href="#booking">予約フォームへ →</a>
           </div>

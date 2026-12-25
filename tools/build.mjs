@@ -37,7 +37,7 @@ const business = {
   priceRange: "¥7,000〜",
   currenciesAccepted: "JPY",
   paymentAccepted: "現金",
-  amenityFeature: ["駐車場8台", "更衣室", "メイクスペース"].map(name => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+  amenityFeature: ["駐車場8台", "更衣室2部屋"].map(name => ({ "@type": "LocationFeatureSpecification", name, value: true })),
   sameAs: ["https://x.com/morisuku_studio", "https://www.instagram.com/morisuku_studio/"],
 };
 const jsonLd = JSON.stringify({
