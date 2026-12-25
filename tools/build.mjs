@@ -33,7 +33,10 @@ const business = {
   image: ["ogp.jpg", "hero-pink.webp", "hero-neon.webp", "hero-china.webp"].map(f => SITE + "assets/" + f),
   email: "info@morisuku-studio.com",
   address: { "@type": "PostalAddress", postalCode: "761-8084", addressRegion: "香川県", addressLocality: "高松市", streetAddress: "一宮町151-1", addressCountry: "JP" },
-  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:00", closes: "22:30" }],
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "22:30" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday"], opens: "09:00", closes: "19:30" },
+  ],
   priceRange: "¥7,000〜",
   currenciesAccepted: "JPY",
   paymentAccepted: "現金",
