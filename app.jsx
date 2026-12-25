@@ -4,7 +4,7 @@ function App() {
   React.useEffect(() => {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
-    }, { threshold: 0.12 });
+    }, { rootMargin: "0px 0px -8% 0px" });  // threshold（見えた割合）で決めると、長い欄が横向きのスマホで出ない
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
     return () => io.disconnect();
   }, []);

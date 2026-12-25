@@ -1026,15 +1026,18 @@ function FAQ() {
         </div>
         <div className="faq-list">
           {FAQS.map((f, i) => (
-            <div key={i} className={`faq-item ${open===i?"open":""}`}>
-              <button className="faq-q" onClick={() => setOpen(open===i?-1:i)}>
-                <span><span className="q-mark">Q.</span>{f.q}</span>
-                <span className="q-toggle">+</span>
-              </button>
-              <div className="faq-a">
-                <div className="inner">{f.a}</div>
+            <React.Fragment key={i}>
+              {(i === 0 || FAQS[i-1].c !== f.c) && <h3 className="faq-cat">{f.c}</h3>}
+              <div className={`faq-item ${open===i?"open":""}`}>
+                <button className="faq-q" aria-expanded={open===i} onClick={() => setOpen(open===i?-1:i)}>
+                  <span><span className="q-mark">Q.</span>{f.q}</span>
+                  <span className="q-toggle" aria-hidden="true">+</span>
+                </button>
+                <div className="faq-a">
+                  <div className="inner">{f.a}</div>
+                </div>
               </div>
-            </div>
+            </React.Fragment>
           ))}
         </div>
         <div className="line-contact-card">
@@ -1094,8 +1097,10 @@ function Access() {
             <div className="studio-sub">morisuku studio</div>
             <div className="access-table">
               <div className="access-row"><span className="k">ADDRESS</span><span>〒761-8084<br />香川県高松市一宮町151-1</span></div>
-              <div className="access-row"><span className="k">ACCESS</span><span>琴電空港通り駅から徒歩7分<br />駐車場8台あり</span></div>
-              <div className="access-row"><span className="k">HOURS</span><span>平日 09:00 – 22:30<br />土日祝 09:00 – 19:30<br />完全予約制</span></div>
+              <div className="access-row"><span className="k">ACCESS</span><span>琴電空港通り駅から徒歩7分<br />高松西ICから約4km<br />駐車場8台あり</span></div>
+              <div className="access-row"><span className="k">HOURS</span><span>平日 09:00 – 22:30<br />土日祝 09:00 – 19:30<br />完全予約制・不定休</span></div>
+              <div className="access-row"><span className="k">FACILITY</span><span>5ブース・更衣室2部屋<br /><a href="guide.html#equipment">無料の貸出機材あり →</a></span></div>
+              <div className="access-row"><span className="k">PAYMENT</span><span>ご利用当日に現金払い</span></div>
               <div className="access-row"><span className="k">OPEN</span><span>2026年8月1日 OPEN</span></div>
               <div className="access-row"><span className="k">CONTACT</span><span><a href="mailto:info@morisuku-studio.com">info@morisuku-studio.com</a><br /><a href="https://lin.ee/xu4F3wW" target="_blank" rel="noopener noreferrer">公式LINE（返信が最も早いです）</a></span></div>
             </div>

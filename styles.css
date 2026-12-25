@@ -1169,6 +1169,8 @@ section { padding: 72px 0; position: relative; }
 
 /* ───────── FAQ ───────── */
 .faq-list { max-width: 800px; margin: 0 auto; }
+.faq-cat { margin: 40px 0 6px; font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--pink-deep); }
+.faq-cat:first-child { margin-top: 0; }
 .faq-item {
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
   padding: 4px 0;
@@ -1205,7 +1207,7 @@ section { padding: 72px 0; position: relative; }
   color: var(--sub);
   font-size: 14px;
 }
-.faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+.faq-item.open .faq-a { max-height: 600px; padding-bottom: 20px; }
 .faq-a .inner { padding-left: 36px; padding-right: 36px; }
 .line-contact-card {
   max-width:800px; margin:32px auto 0; padding:22px 24px;
@@ -1889,6 +1891,7 @@ footer {
   text-align: center;
   text-shadow: 0 1px 8px rgba(0,0,0,.55);
 }
+.booth-mini-label::before { content: "PHOTO " attr(data-n); }
 
 .booth-mini-photo.active {
   border-color: var(--pink-deep);

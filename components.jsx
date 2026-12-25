@@ -271,6 +271,7 @@ function BoothShowcase() {
             </div>
             <ul className="booth-features">
               {b.features.map((f,n) => <li key={n}>{f}</li>)}
+              <li>広さの目安 {b.size}（{b.floor}）</li>
             </ul>
           </div>
           ))}
@@ -289,7 +290,7 @@ function BoothShowcase() {
                     >
                       <img src={p.replace("assets/", "assets/thumbs/")} alt={copy === 1 ? `${booth.name}の写真 ${i+1}` : ""} draggable="false" loading="lazy" decoding="async"
                            onError={(e) => { if (e.target.src.indexOf(booth.image) === -1) e.target.src = booth.image; }} />
-                      <span className="booth-mini-label">PHOTO {i+1}</span>
+                      <span className="booth-mini-label" data-n={i+1}></span>
                     </div>
                   ))}
                 </div>
