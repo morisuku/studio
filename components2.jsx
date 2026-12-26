@@ -17,8 +17,6 @@ const getBookingEndISO = () => utilToISO(getBookingEndDate());
 // ※現在は無効（過去日を設定して特典を非表示にしている）。再度使う場合は対象期間を設定する。
 const PREOPEN_START_ISO = "2000-01-01";
 const PREOPEN_END_ISO   = "2000-01-01";
-// 撮影サービス（写真のみ・1日1組限定）の受付開始日。この日以降の利用日だけ撮影を選べる。
-const PHOTO_SERVICE_START_ISO = "2026-12-01";
 // 12月限定「選べる冬の特典」の対象利用日。この期間の日を選ぶと、ご要望欄の上に案内を表示。
 const WINTER_PERK_START_ISO = "2026-12-01";
 const WINTER_PERK_END_ISO   = "2026-12-31";
@@ -331,8 +329,8 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
   const selectedISO = selectedDate ? utilToISO(selectedDate) : "";
   // プレオープン特典期間（無料撮影サービス対象）かどうか
   const isPreopen = selectedISO >= PREOPEN_START_ISO && selectedISO <= PREOPEN_END_ISO;
-  // 撮影サービス（写真のみ）を受け付ける日かどうか
-  const isPhotoServiceOpen = selectedISO !== "" && selectedISO >= PHOTO_SERVICE_START_ISO;
+  // 撮影サービス（写真のみ）は、利用日を選んでから選べる
+  const isPhotoServiceOpen = selectedISO !== "";
   // 12月限定「選べる冬の特典」の対象日かどうか
   const isWinterPerk = selectedISO >= WINTER_PERK_START_ISO && selectedISO <= WINTER_PERK_END_ISO;
   const isWeekend = selectedDate
@@ -728,7 +726,6 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
           <select value={shooting} onChange={e => setShooting(e.target.value)} disabled={!isPhotoServiceOpen || shootingUnavailable}>
             <option value="none">
               {!selectedDate ? "先に日付を選択してください"
-                : !isPhotoServiceOpen ? "2026年12月1日以降のご利用日から受付"
                 : shootingUnavailable ? "この日は受付終了（1日1組限定）"
                 : "希望しない"}
             </option>
@@ -740,7 +737,7 @@ function BookingForm({ selectedDate, onBooked, bookings, holidays }) {
             <option value="video-1h" disabled>動画（編集込）1h / ¥8,000（現在停止中）</option>
             <option value="video-2h" disabled>動画（編集込）2h / ¥12,000（現在停止中）</option>
           </select>
-          <p className="form-help">撮影サービスは写真撮影のみ・1日1組様限定です（2026年12月1日〜）。動画は現在停止中です。</p>
+          <p className="form-help">撮影サービスは写真撮影のみ・1日1組様限定です。動画は現在停止中です。</p>
           {isPhotoServiceOpen && shootingUnavailable && (
             <p style={{fontSize:12, color:"var(--china)", marginTop:6, fontWeight:"bold"}}>
               ※この日の撮影サービスはご予約済みのため、お選びいただけません。スタジオのみご予約可能です。

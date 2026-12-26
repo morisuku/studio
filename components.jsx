@@ -382,7 +382,7 @@ function Pricing() {
               <div style={{fontWeight:"bold", color:"#D97A8F", fontSize:14}}>撮影サービス（写真）</div>
             </div>
             <div style={{fontSize:12, fontWeight:"bold", color:"#9B365D", background:"#FFF0F5", borderRadius:999, padding:"4px 12px", marginBottom:14, textAlign:"center"}}>
-              2026年12月1日〜 再開・1日1組様限定
+              1日1組様限定
             </div>
             <div style={{display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:0, width:"100%", marginTop:"auto"}}>
               {[{h:"1h",p:"¥4,000"},{h:"2h",p:"¥7,000"},{h:"3h",p:"¥10,000"}].map((item,k) => (
